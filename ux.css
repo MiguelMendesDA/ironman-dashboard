@@ -1,3 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=swap');
+
+/* Athletic typography with readable interface text. */
+body{font-family:'Inter',Arial,sans-serif}
+.hero-row h2,.hero-row h2 em,.section-heading h2,.section-heading h2 em,
+.race-card strong,.insight-panel h3,.data-tip h3{
+  font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
+  font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.025em;
+}
+.topbar h1{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.metric-card>strong,.training-summary strong,.readiness-score,.gauge strong,.ring strong{
+  font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
+  font-weight:800;font-style:normal;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+}
+.hero-row:after{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-weight:900;font-style:italic}
+.brand-mark{font-family:'Roboto Condensed',Arial,sans-serif;font-weight:900;font-style:italic}
+.eyebrow,.metric-head span:first-child,.session-date,.week-controls,.day-chip,.insight-tag,.file-types,.updated,.training-summary span{
+  font-family:'Inter',Arial,sans-serif;font-weight:600;
+}
+.primary-button{font-family:'Roboto Condensed',Arial,sans-serif;font-weight:800;letter-spacing:.045em;font-size:16px}
+
 /* Interaction and responsive layout */
 :root{color-scheme:dark;--muted:#a9bab3}
 body{line-height:1.5}
