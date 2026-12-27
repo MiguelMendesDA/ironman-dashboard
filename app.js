@@ -19,11 +19,40 @@ document.getElementById('volumeChart').innerHTML = volumes.map((v,i) => `<div cl
 const sleep = [7.2,7.8,6.5,8.1,7.4,7.7,8.3,7.1,7.6,8.0,6.9,7.8,7.6,8.1];
 document.getElementById('sleepChart').innerHTML = sleep.map((v,i) => `<div class="sleep-day"><i style="height:${v/9*100}%"></i><span>${i+14}</span></div>`).join('');
 
-function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active-view',v.id===name));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});}
+function showView(name){
+  if(!['overview','training','recovery','data'].includes(name)) name='overview';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active-view',v.id===name));
+  document.querySelectorAll('.nav-item').forEach(b=>{b.classList.toggle('active',b.dataset.view===name);if(b.dataset.view===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  document.getElementById('pageTitle').textContent={overview:'Vamos a isso, Patrícia.',training:'O teu treino.',recovery:'Tempo para recuperar.',data:'Os teus dados.'}[name];
+  history.replaceState(null,'','#'+name);
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-view-jump]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.viewJump)));
-document.getElementById('fileInput').addEventListener('change', e => {const file=e.target.files[0]; if(!file)return; document.getElementById('importMessage').textContent=`✓ ${file.name} selecionado. A importação será preparada para ${file.type.includes('json')?'JSON':'CSV'}.`; document.getElementById('dataStatus').textContent='Ficheiro carregado'; localStorage.setItem('patricia_last_file',file.name);});
+document.getElementById('fileInput').addEventListener('change', e => {const file=e.target.files[0]; if(!file)return; document.getElementById('importMessage').textContent=`${file.name} selecionado. A importação ainda não está disponível. Os gráficos continuam a mostrar dados de demonstração.`;});
 document.getElementById('requestIntegration').addEventListener('click',()=>{document.getElementById('importMessage').textContent='Vamos preparar a integração Garmin + Amazfit na próxima versão.';showView('data');});
 document.querySelectorAll('.mood-buttons button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mood-buttons button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
-document.querySelector('.save-note').addEventListener('click',e=>{e.target.textContent='Guardado ✓';setTimeout(()=>e.target.textContent='Guardar check-in',1400)});
-document.getElementById('themeButton').addEventListener('click',()=>document.body.classList.toggle('warm-mode'));
+document.querySelector('.save-note').addEventListener('click',e=>{
+  try{
+    localStorage.setItem('patricia_checkin',JSON.stringify({note:document.querySelector('textarea').value,mood:[...document.querySelectorAll('.mood-buttons button')].findIndex(b=>b.classList.contains('selected')),date:new Date().toISOString()}));
+    e.target.textContent='Guardado neste dispositivo ✓';
+  }catch{e.target.textContent='Não foi possível guardar. Tenta novamente.';}
+});
+document.querySelector('textarea').setAttribute('aria-label','Nota do check-in');
+document.querySelector('.save-note').setAttribute('aria-live','polite');
+document.getElementById('importMessage').setAttribute('role','status');
+try{const saved=JSON.parse(localStorage.getItem('patricia_checkin'));if(saved){document.querySelector('textarea').value=saved.note||'';document.querySelectorAll('.mood-buttons button').forEach((b,i)=>b.classList.toggle('selected',i===saved.mood));}}catch{}
+document.getElementById('themeButton').remove();
+document.querySelectorAll('.connected').forEach(el=>el.textContent='Não ligado');
+document.querySelectorAll('.source-card .secondary-button').forEach(b=>{b.textContent='Integração em preparação';b.disabled=true;});
+document.querySelectorAll('.week-controls button').forEach(b=>b.remove());
+document.querySelector('.week-controls span').textContent='Semana de demonstração';
+document.querySelector('.updated').textContent='Exemplo de recuperação · sem sincronização';
+document.querySelector('.topbar .eyebrow').textContent='OUTUBRO 2027 · ROAD TO IRONMAN';
+document.getElementById('raceWeeks').textContent='Data da prova por confirmar';
+document.querySelector('.drop-zone small').textContent='Pré-visualização · importação em preparação';
+document.querySelector('.import-panel p').textContent='A ligação aos dados Garmin e Zepp está em preparação. Selecionar um ficheiro ainda não atualiza os gráficos.';
+document.querySelector('#volumeMode option:last-child').remove();
+document.getElementById('volumeMode').setAttribute('aria-label','Unidade do volume de treino');
+showView(location.hash.slice(1)||'overview');
+window.addEventListener('hashchange',()=>showView(location.hash.slice(1)));
