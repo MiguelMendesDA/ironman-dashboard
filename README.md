@@ -8,7 +8,7 @@ Abrir `index.html` diretamente no browser. Não precisa de instalação.
 
 ## Publicar no GitHub Pages
 
-Esta pasta já inclui `.github/workflows/deploy-pages.yml`. Depois de criares um repositório no GitHub:
+Esta pasta está preparada para ser publicada diretamente a partir da branch `main`, na pasta raiz (`/(root)`). Depois de criares um repositório no GitHub:
 
 ```bash
 git init
@@ -19,7 +19,7 @@ git remote add origin https://github.com/UTILIZADOR/ironman-patricia-dashboard.g
 git push -u origin main
 ```
 
-No GitHub, abre `Settings > Pages`, escolhe `GitHub Actions` como origem e faz push. O workflow publica automaticamente em `https://UTILIZADOR.github.io/ironman-patricia-dashboard/`.
+No GitHub, abre `Settings > Pages`, escolhe `Deploy from a branch`, seleciona `main` e `/(root)`, e guarda. O site ficará disponível em `https://UTILIZADOR.github.io/ironman-patricia-dashboard/`.
 
 ## Estado atual
 
